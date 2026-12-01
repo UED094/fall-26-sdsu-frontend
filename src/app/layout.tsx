@@ -4,6 +4,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const oxaniumHeading = Oxanium({
 	subsets: ['latin'],
@@ -40,11 +41,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 				outfit.variable,
 				oxaniumHeading.variable
 			)}
+			suppressHydrationWarning
 		>
 			<body className="min-h-full flex flex-col">
-				<Navbar />
-				{children}
-				<Footer />
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="system"
+					enableSystem
+					disableTransitionOnChange
+				>
+					<Navbar />
+					{children}
+					<Footer />
+				</ThemeProvider>
 			</body>
 		</html>
 	);

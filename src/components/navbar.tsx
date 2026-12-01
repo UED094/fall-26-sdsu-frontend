@@ -1,7 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import Logo from './logo';
 import NavbarItem from './navbar-item';
+import { Button } from './ui/button';
+import { LogIn, UserRoundPlus } from 'lucide-react';
+import { ModeToggle } from './mode-toggle';
 
 const navList = [
 	{
@@ -37,6 +41,25 @@ export default function Navbar() {
 							/>
 						))}
 					</div>
+				</div>
+				<div className="flex items-center gap-2">
+					<Link href="/sign-in">
+						<Button
+							variant="ghost"
+							size="icon"
+						>
+							<LogIn />
+						</Button>
+					</Link>
+					<Link href="/sign-up">
+						<Button
+							variant="ghost"
+							size="icon"
+						>
+							<UserRoundPlus />
+						</Button>
+					</Link>
+					<ModeToggle />
 				</div>
 			</nav>
 		</div>
